@@ -41,7 +41,10 @@ const AIChat: React.FC<AIChatProps> = ({ sales, products }) => {
       const response = await chatWithPOS(userMsg, sales, products);
       setMessages(prev => [...prev, { role: 'bot', content: response || "I'm sorry, I couldn't process that request." }]);
     } catch (err) {
-      setMessages(prev => [...prev, { role: 'bot', content: "Error connecting to AI advisor. Please check your connection." }]);
+      const errorMessage = err instanceof Error && err.message
+        ? err.message
+        : "Error connecting to AI advisor. Please check your connection.";
+      setMessages(prev => [...prev, { role: 'bot', content: errorMessage }]);
     } finally {
       setLoading(false);
     }
